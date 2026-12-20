@@ -1,6 +1,11 @@
 #cloud-config
+# Paste this into "Advanced options > Add Initialized Data" when creating the droplet.
+# No secrets here: droplet metadata can be read from inside the droplet.
 package_update: true
 package_upgrade: true
+packages:
+    - git
 
 runcmd:
-    - curl -fsSL https://raw.githubusercontent.com/Cheespeasa1234/website-infra/main/setup.sh | bash
+    - git clone https://github.com/Cheespeasa1234/website-infra.git /opt/website-infra
+    - bash /opt/website-infra/setup.sh
